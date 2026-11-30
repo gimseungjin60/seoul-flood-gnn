@@ -45,6 +45,8 @@ GNN으로 센서가 없는 지점의 수위를 예측한 뒤 위험도를 지도
 - 시공간 GNN 단기 예측(2026, 센서 있는 곳): 30분 뒤 GNN 22.2 mm vs 강우+자기이력 선형 22.7 mm, 차이 −0.51 mm [−1.81, +0.74] → **구분 불가**([docs/19](docs/19_t1_st_gnn_result.md)). 연결을 학습하는 GNN도 구분 불가([docs/29](docs/29_t1_adapt_result.md)). **입력 120분·60분 뒤에서는 GNN이 선형을 넘었다**(−1.58 mm [−3.13, −0.30], 약 5%) → [docs/28](docs/28_t1_long_result.md). 이긴 곳은 물이 빠지는 구간이고(사후 참고), 차오르는 구간은 모든 모델이 "직전 값 그대로"보다 낫지 않다. 이웃 연결을 끊은 GNN도 선형을 넘었고(−1.35 [−2.97, −0.12]) 이웃 있는 GNN과 구분되지 않아, **우위는 그래프가 아니라 시간 모델 효과**다. 시드를 바꿔도 재현됐다 → [docs/31](docs/31_t1_nbr_result.md).
 - 미래 강우 상한 실험: 실제로 내린 30분 강우를 선형 모델에 더하면 30분 뒤 오차 22.7 → 18.6 mm(−4.07 [−5.76, −2.06]), 큰 상승 첫 도달 1/94 → 25/94건. 그래프 효과(0.2~0.5 mm)의 약 8배다. **30분 앞 경보에는 강우 예보가 핵심**이다(실시간에 쓸 수 없는 상한) → [docs/33](docs/33_t1_oracle_result.md).
 - 큰 상승 미리 잡기: 30분 전에 200 mm 이상 상승이 처음 오는 순간을 잡은 모델이 사실상 없다(94건 중 0~1건). 10분 전이면 선형이 약 3분의 1을 잡는다(참고). **예상선을 경보로 쓰면 안 된다** → [docs/25](docs/25_t1_warning_result.md).
+- 공개 강우량계 실시간 예보(2026-11-30): 서울시 강우량계 48곳의 최근 30분 비로 앞으로 30분 비를 예측해 넣으면 30분 전 큰 상승 감지가 1/94 → 13/94건(헛경보 그대로, 사전 판정 U2 통과). 실제 미래 강우 상한(25/94) 이득의 절반을 공개 데이터만으로 되찾았다. 평균 오차는 구분 불가 → [docs/40](docs/40_t1_public_rain_result.md). **2025년에서도 재현**: 5/93 → 35/93건(상한 49/93, 사전 판정 Y2 통과) → [docs/44](docs/44_t1_public_rain_2025_result.md).
+- 비선형 모델(그래디언트 부스팅, 2026-11-30): 같은 입력으로 선형을 부스팅으로 바꾸면 30분 뒤 오차가 오히려 커졌다(+2.47 mm, 사전 판정 V1 나빠짐, 큰 상승 감지 V2 구분 불가). 지금 자료 규모에서는 모델보다 입력 정보(앞으로 내릴 비)가 성능을 바꾼다 → [docs/42](docs/42_t1_nonlinear_result.md).
 - **아직 없는 것:** 침수·위험 라벨(수위만 있음), 관로 제원·실제 관로 연결.
 - 그래프는 도로망 근접 기반 연구용 근사이며 실제 하수관로 연결·흐름 방향이 아니다.
 - 상세 평가와 로드맵은 [docs/](docs/) 참고 (아래 13절).
@@ -257,6 +259,12 @@ python -m src.analysis.t1_nbr                       # 이웃 없는 GNN + G-road
 python -m src.analysis.t1_nbr_eval                  # 판정 N1·N2·R1 (t1_long 예측 필요)
 python -m src.analysis.t1_oracle                    # 미래 강우 상한 (10초)
 python -m src.analysis.t1_oracle_eval               # 판정 O1·O2
+python -m src.analysis.t1_public_rain               # 공개 강우량계 실시간 강우 예보 (30초, docs/39·40)
+python -m src.analysis.t1_public_rain_eval          # 판정 U1·U2
+python -m src.analysis.t1_public_rain_2025          # 같은 방법, 2025 자료 재현 검증 (docs/43·44)
+python -m src.analysis.t1_public_rain_2025_eval     # 판정 Y1·Y2
+python -m src.analysis.t1_nonlinear                 # 비선형 모델(그래디언트 부스팅) + 공개 예보 (약 10분, docs/41·42)
+python -m src.analysis.t1_nonlinear_eval            # 판정 V1·V2
 python -m src.analysis.t1_error_breakdown [--long]   # 변화 크기별 오차 (사후 참고)
 
 # 강우 반응·경보형·침수 자료·사건 초반 예측 (docs/34~38)
@@ -319,5 +327,11 @@ md 문서는 `docs/`에서 관리한다.
 | [36_alert_and_flood.md](docs/36_alert_and_flood.md) | 경보형 평가(학습 모델이 단순 기준보다 나쁨)와 침수예상도 겹치기(안/밖 센서 반응 구분 불가) |
 | [37_real_flood_t4.md](docs/37_real_flood_t4.md) | 실제 침수 피해(침수흔적도 2025)와 수위(탐색, 08-21~24 분석은 비가 없는 날이라 폐기 정정) |
 | [38_peak_prediction.md](docs/38_peak_prediction.md) | 사건 초반 정보로 센서별 최대 상승 예측(T5): 점추정은 일관되게 낫지만 사전 규칙 기준은 미충족 |
+| [39_t1_public_rain_rules.md](docs/39_t1_public_rain_rules.md) | 공개 강우량계 실시간 강우 예보 사전 고정 규칙(U1·U2) |
+| [40_t1_public_rain_result.md](docs/40_t1_public_rain_result.md) | 공개 강우량계 예보 결과: 큰 상승 1/94 → 13/94(U2 통과), 평균 오차 구분 불가 |
+| [41_t1_nonlinear_rules.md](docs/41_t1_nonlinear_rules.md) | 비선형 모델(그래디언트 부스팅) + 공개 예보 사전 고정 규칙(V1·V2) |
+| [42_t1_nonlinear_result.md](docs/42_t1_nonlinear_result.md) | 비선형 모델 결과: V1 나빠짐, V2 구분 불가(모델보다 입력 정보가 중요) |
+| [43_t1_public_rain_2025_rules.md](docs/43_t1_public_rain_2025_rules.md) | 공개 강우량계 예보 2025 재현 검증 사전 고정 규칙(Y1·Y2) |
+| [44_t1_public_rain_2025_result.md](docs/44_t1_public_rain_2025_result.md) | 2025 재현 결과: 큰 상승 5/93 → 35/93(Y2 재현), 평균 오차 구분 불가 |
 | [figures/README.md](docs/figures/README.md) | 발표·실습일지에 쓴 그림을 용도별로 모은 목록 |
 | [presentation/midterm_presentation.md](docs/presentation/midterm_presentation.md) | 중간발표 슬라이드 18장 + 백업 6장, 슬라이드별 발표 대본 |
