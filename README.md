@@ -47,6 +47,7 @@ GNN으로 센서가 없는 지점의 수위를 예측한 뒤 위험도를 지도
 - 큰 상승 미리 잡기: 30분 전에 200 mm 이상 상승이 처음 오는 순간을 잡은 모델이 사실상 없다(94건 중 0~1건). 10분 전이면 선형이 약 3분의 1을 잡는다(참고). **예상선을 경보로 쓰면 안 된다** → [docs/25](docs/25_t1_warning_result.md).
 - 공개 강우량계 실시간 예보(2026-11-30): 서울시 강우량계 48곳의 최근 30분 비로 앞으로 30분 비를 예측해 넣으면 30분 전 큰 상승 감지가 1/94 → 13/94건(헛경보 그대로, 사전 판정 U2 통과). 실제 미래 강우 상한(25/94) 이득의 절반을 공개 데이터만으로 되찾았다. 평균 오차는 구분 불가 → [docs/40](docs/40_t1_public_rain_result.md). **2025년에서도 재현**: 5/93 → 35/93건(상한 49/93, 사전 판정 Y2 통과) → [docs/44](docs/44_t1_public_rain_2025_result.md).
 - 비선형 모델(그래디언트 부스팅, 2026-11-30): 같은 입력으로 선형을 부스팅으로 바꾸면 30분 뒤 오차가 오히려 커졌다(+2.47 mm, 사전 판정 V1 나빠짐, 큰 상승 감지 V2 구분 불가). 지금 자료 규모에서는 모델보다 입력 정보(앞으로 내릴 비)가 성능을 바꾼다 → [docs/42](docs/42_t1_nonlinear_result.md).
+- 강우 예보에 2025 강우 추가 학습(2026-11-30): 30분 뒤 평균 오차 22.04 → 21.21 mm(사전 판정 P2 통과, 기존 모델 대비 −1.50 mm)지만 큰 상승 감지는 13/94 그대로(P1 구분 불가). 큰 비를 낮게 잡는 한계는 남았다 → [docs/46](docs/46_t1_rain_pool_result.md).
 - **아직 없는 것:** 침수·위험 라벨(수위만 있음), 관로 제원·실제 관로 연결.
 - 그래프는 도로망 근접 기반 연구용 근사이며 실제 하수관로 연결·흐름 방향이 아니다.
 - 상세 평가와 로드맵은 [docs/](docs/) 참고 (아래 13절).
@@ -265,6 +266,8 @@ python -m src.analysis.t1_public_rain_2025          # 같은 방법, 2025 자료
 python -m src.analysis.t1_public_rain_2025_eval     # 판정 Y1·Y2
 python -m src.analysis.t1_nonlinear                 # 비선형 모델(그래디언트 부스팅) + 공개 예보 (약 10분, docs/41·42)
 python -m src.analysis.t1_nonlinear_eval            # 판정 V1·V2
+python -m src.analysis.t1_rain_pool                 # 강우 예보 학습에 2025 강우 추가 (docs/45·46)
+python -m src.analysis.t1_rain_pool_eval            # 판정 P1·P2
 python -m src.analysis.t1_error_breakdown [--long]   # 변화 크기별 오차 (사후 참고)
 
 # 강우 반응·경보형·침수 자료·사건 초반 예측 (docs/34~38)
@@ -333,5 +336,7 @@ md 문서는 `docs/`에서 관리한다.
 | [42_t1_nonlinear_result.md](docs/42_t1_nonlinear_result.md) | 비선형 모델 결과: V1 나빠짐, V2 구분 불가(모델보다 입력 정보가 중요) |
 | [43_t1_public_rain_2025_rules.md](docs/43_t1_public_rain_2025_rules.md) | 공개 강우량계 예보 2025 재현 검증 사전 고정 규칙(Y1·Y2) |
 | [44_t1_public_rain_2025_result.md](docs/44_t1_public_rain_2025_result.md) | 2025 재현 결과: 큰 상승 5/93 → 35/93(Y2 재현), 평균 오차 구분 불가 |
+| [45_t1_rain_pool_rules.md](docs/45_t1_rain_pool_rules.md) | 강우 예보에 2025 강우 추가 사전 고정 규칙(P1·P2) |
+| [46_t1_rain_pool_result.md](docs/46_t1_rain_pool_result.md) | 결과: 평균 오차 −0.84 mm(P2 통과), 큰 상승 감지 구분 불가(P1) |
 | [figures/README.md](docs/figures/README.md) | 발표·실습일지에 쓴 그림을 용도별로 모은 목록 |
 | [presentation/midterm_presentation.md](docs/presentation/midterm_presentation.md) | 중간발표 슬라이드 18장 + 백업 6장, 슬라이드별 발표 대본 |
