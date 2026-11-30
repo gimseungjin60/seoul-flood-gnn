@@ -61,20 +61,17 @@ def fit_public_forecast(X: np.ndarray, Y: np.ndarray, Yok: np.ndarray, train_mas
     return out
 
 
-def main() -> None:
-    roles = load_roles()
-    nodes = roles["pool"]
-    inp = build_inputs(nodes)
-    tg = [nodes.index(n) for n in roles["targets"]]
+def run_experiment(inp: dict, nodes: list, tg: list, rain_npz, gauge_csv, out_path) -> None:
+    """inp(t2_2026/t2_loso.build_inputs 형식), 예측 대상 인덱스 tg 로 M0·M2·M2F·M2P·M2N 예측을 만들어 out_path 에 저장한다."""
     B = inp["blk"].shape[0]
-    z = np.load(RAIN_NPZ, allow_pickle=True)
+    z = np.load(rain_npz, allow_pickle=True)
     rt = pd.DatetimeIndex(z["times"])
     gids = [str(g) for g in z["gauge_ids"]]
     values = z["values"].astype(float)
     pos = rt.get_indexer(inp["bt"])
     if (pos < 0).any():
         raise ValueError("수위 블록 시각이 강우 격자에 없다")
-    asg = pd.read_csv(OUT_GAUGE, dtype={"gauge_id": str}).set_index("node_id").loc[nodes]
+    asg = pd.read_csv(gauge_csv, dtype={"gauge_id": str}).set_index("node_id").loc[nodes]
     gcol = [gids.index(asg.loc[n, "gauge_id"]) for n in nodes]
     X = gauge_lag_features(values, pos)
     ug = sorted(set(gcol))
@@ -102,11 +99,17 @@ def main() -> None:
         print(f"  fold {f + 1}/{N_FOLDS} ({time.time() - t0:.0f}초)", flush=True)
     rain_true = np.stack([np.where(YY[gcol[j]][1], np.expm1(YY[gcol[j]][0]), np.nan) for j in tg], axis=1)
     rain_now = np.stack([values[pos, gcol[j]] for j in tg], axis=1)
-    np.savez_compressed(OUT_PRED, bt=inp["bt"].to_numpy().astype("datetime64[s]"), nodes=np.array([nodes[j] for j in tg]),
+    np.savez_compressed(out_path, bt=inp["bt"].to_numpy().astype("datetime64[s]"), nodes=np.array([nodes[j] for j in tg]),
                         horizons=np.array(HORIZONS), actual_m=inp["blk"][:, tg].astype(np.float32),
                         rain_true=rain_true.astype(np.float32), rain_pub=rain_pub.astype(np.float32), rain_now=rain_now.astype(np.float32),
                         **{f"pred_{n}_h{h}": store[n][hc].astype(np.float32) for n in store for hc, h in enumerate(HORIZONS)})
-    print(f"저장: {OUT_PRED.name}. 판정은 python -m src.analysis.t1_public_rain_eval", flush=True)
+    print(f"저장: {out_path.name}", flush=True)
+
+
+def main() -> None:
+    roles = load_roles()
+    nodes = roles["pool"]
+    run_experiment(build_inputs(nodes), nodes, [nodes.index(n) for n in roles["targets"]], RAIN_NPZ, OUT_GAUGE, OUT_PRED)
 
 
 if __name__ == "__main__":

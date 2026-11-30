@@ -32,17 +32,21 @@ def recovered(m2: float, mn: float, mf: float) -> float:
     return (m2 - mn) / (m2 - mf) if m2 != mf else float("nan")
 
 
-def main() -> None:
-    z = np.load(OUT_PRED, allow_pickle=True)
+def main(pred_path=OUT_PRED, events_csv=OUT_EVENTS, eval_only: bool = True, verdicts=(u1_verdict, u2_verdict), tags=("U1", "U2"),
+         title: str | None = None, report=OUT_REPORT, ci_csv=OUT_CI) -> None:
+    """기본값은 2026(docs/39). 2025 재현 검증(docs/43)은 t1_public_rain_2025_eval 이 인자만 바꿔 부른다."""
+    v1, v2 = verdicts
+    z = np.load(pred_path, allow_pickle=True)
     bt = pd.DatetimeIndex(z["bt"])
-    events = pd.read_csv(OUT_EVENTS, parse_dates=["start", "end"])
-    events = events[events.is_eval].reset_index(drop=True)
+    events = pd.read_csv(events_csv, parse_dates=["start", "end"])
+    if eval_only:
+        events = events[events.is_eval].reset_index(drop=True)
     ev = event_blocks(bt, events)
     actual = z["actual_m"].astype(float)
     k = {m: i for i, m in enumerate(MODELS)}
     rows = []
-    L = [f"공개 강우량계 실시간 강우 예보 실험 (규칙 고정 {FREEZE_DATE}, docs/39). 서울시 강남구 2026 예측 대상 {actual.shape[1]}개, "
-         f"이벤트 {len(ev)}개 복원추출 {N_BOOT}회", ""]
+    title = title or f"공개 강우량계 실시간 강우 예보 실험 (규칙 고정 {FREEZE_DATE}, docs/39). 서울시 강남구 2026"
+    L = [f"{title} 예측 대상 {actual.shape[1]}개, 이벤트 {len(ev)}개 복원추출 {N_BOOT}회", ""]
     for h in sorted(HORIZONS, reverse=True):
         pred = {m: z[f"pred_{m}_h{h}"].astype(float) for m in MODELS}
         S, N = event_error_sums(pred, actual, ev, MODELS)
@@ -54,11 +58,11 @@ def main() -> None:
             lo, hi = ci(boot[:, k[m]])
             L.append(f"  {LABEL[m]:<20} {point[0, k[m]] * 1000:7.2f} [{lo * 1000:.2f}, {hi * 1000:.2f}]")
             rows.append(dict(stat=f"h{h}_mae_{m}", point_mm=point[0, k[m]] * 1000, lo_mm=lo * 1000, hi_mm=hi * 1000))
-        for a, tag in (("ar_rain_pub", "U1"), ("ar_rain_pers", "참고"), ("ar_rain_fut", "참고")):
+        for a, tag in (("ar_rain_pub", tags[0]), ("ar_rain_pers", "참고"), ("ar_rain_fut", "참고")):
             lo, hi = ci(boot[:, k[a]] - boot[:, k["ar_rain"]])
             dd = point[0, k[a]] - point[0, k["ar_rain"]]
             L.append(f"  {tag if main else '참고'} {LABEL[a]} − M2: {dd * 1000:+.2f} mm [{lo * 1000:+.2f}, {hi * 1000:+.2f}]"
-                     + (f"  → {u1_verdict(lo, hi)}" if main and tag == "U1" else ""))
+                     + (f"  → {v1(lo, hi)}" if main and tag == tags[0] else ""))
             rows.append(dict(stat=f"h{h}_diff_{a}_minus_ar_rain", point_mm=dd * 1000, lo_mm=lo * 1000, hi_mm=hi * 1000))
         p = point[0]
         L.append(f"  참고 상한 대비 되찾은 비율(MAE): M2N {recovered(p[k['ar_rain']], p[k['ar_rain_pub']], p[k['ar_rain_fut']]):.0%}, "
@@ -76,10 +80,10 @@ def main() -> None:
                 i = k[m]
                 L.append(f"  {LABEL[m]:<20} CSI {point[i]:.3f}  맞힘 {int(tot[i, 0])}/{int(tot[i, 1])}  헛경보 {int(tot[i, 2])}/{int(n_none.sum())}")
                 rows.append(dict(stat=f"h{h_blk}_t{thresh:.0f}_hits_{m}", point_mm=tot[i, 0], lo_mm=np.nan, hi_mm=np.nan))
-            for a, tag in (("ar_rain_pub", "U2"), ("ar_rain_pers", "참고")):
+            for a, tag in (("ar_rain_pub", tags[1]), ("ar_rain_pers", "참고")):
                 lo, hi = np.nanpercentile(bs[:, k[a]] - bs[:, k["ar_rain"]], [2.5, 97.5])
                 L.append(f"  {tag if main else '참고'} CSI {LABEL[a]} − M2: {point[k[a]] - point[k['ar_rain']]:+.3f} [{lo:+.3f}, {hi:+.3f}]"
-                         + (f"  → {u2_verdict(lo, hi)}" if main and tag == "U2" else ""))
+                         + (f"  → {v2(lo, hi)}" if main and tag == tags[1] else ""))
             L.append("")
     # 참고: 강우 예보 자체의 정확도(이벤트 구간 기점, 앞으로 30분 누적 강우, 센서별 최근접 강우량계)
     inev = np.zeros(len(bt), bool)
@@ -95,8 +99,8 @@ def main() -> None:
     big = ok & (tru >= 10)
     L.append(f"  앞으로 {MAIN_H * 10}분 10 mm 이상 내린 표본 {int(big.sum())}개: 평균 실제 {tru[big].mean():.1f} mm, 지속 예보 {now[big].mean():.1f} mm, "
              f"공개 강우량계 예보 {pub[big].mean():.1f} mm")
-    OUT_REPORT.write_text("\n".join(L) + "\n", encoding="utf-8")
-    pd.DataFrame(rows).to_csv(OUT_CI, index=False, encoding="utf-8-sig")
+    report.write_text("\n".join(L) + "\n", encoding="utf-8")
+    pd.DataFrame(rows).to_csv(ci_csv, index=False, encoding="utf-8-sig")
     print("\n".join(L))
 
 
