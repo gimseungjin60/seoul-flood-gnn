@@ -23,7 +23,7 @@ GNN으로 센서가 없는 지점의 수위를 예측한 뒤 위험도를 지도
 | 4 | 9주차 | 공간 신호 진단, 강수량 정렬·강우 효과, T2 센서 하나 가리고 맞히기(LOSO) 진단·부트스트랩·민감도, **T2 GNN 구현·판정(구분 불가)**, 중간발표 자료 | 완료 |
 | 5 | 9주차 | 2026-06~08 수위 확보(2026-11-01), 품질 규칙·센서 선정, 판정 규칙 사전 고정([docs/11](docs/11_2026_recomparison_rules.md)), 좌표·도로거리, 강우, 기준 모델·GNN 재비교 → **구분 불가**([docs/13](docs/13_2026_recomparison_result.md)) | 완료 |
 | 6 | 11주차 (11/9~11/15) | 배수분구 소속 문의(받을 수 없음), 그래프 보완 실험 G1 고도 방향·G2 랜덤 대조군(규칙 사전 고정 [docs/14](docs/14_graph_alternatives_rules.md)) → **도로거리 구조 기여 없음, 고도 방향은 더 나쁨**([docs/15](docs/15_graph_alternatives_result.md)), 평소 대비 상승 단계 확정([docs/16](docs/16_rise_levels.md)), 대시보드 뼈대, 시공간 GNN 단기 예측 판정(30분 뒤 구분 불가 [docs/19](docs/19_t1_st_gnn_result.md), 60분 뒤 GNN이 넘음 [docs/28](docs/28_t1_long_result.md)), 센서 간 시차·고도([docs/21](docs/21_lead_lag_result.md), [docs/23](docs/23_lead_elev_result.md)), 큰 상승 30분 전 감지([docs/25](docs/25_t1_warning_result.md)), 연결 학습 GNN([docs/29](docs/29_t1_adapt_result.md)), 이웃 없는 GNN·시드 재현([docs/31](docs/31_t1_nbr_result.md)), 미래 강우 상한([docs/33](docs/33_t1_oracle_result.md)), 강우 강도별·센서별 과거 강우 반응([docs/34](docs/34_rain_vs_rise.md), [docs/35](docs/35_rain_response.md)), 경보형 평가·침수예상도 겹치기([docs/36](docs/36_alert_and_flood.md)), 실제 침수 피해(침수흔적도 2025, [docs/37](docs/37_real_flood_t4.md)), 사건 초반 최대 상승 예측 T5(사전 규칙 미통과, [docs/38](docs/38_peak_prediction.md)), 대시보드 실시간/재생 두 모드 | 진행 중 |
-| 다음 | | 2차 중간발표 자료, 대시보드 다듬기(팀원), 최종 발표 자료. 이어서 할 일은 [docs/18](docs/18_week11_status.md) | 진행 중 |
+| 다음 | | 최종발표 준비: 한 것과 한계 정리는 [docs/45](docs/45_final_summary.md), 이어서 할 일은 [docs/18](docs/18_week11_status.md) | 진행 중 |
 
 - 대상(2025): 서울시 강남구 센서 18개(하수관로 수위) × 2025-06-01~08-31 (1분 간격, 132,480스텝). 20개 대상 지점 중 23-0011(NOT_FOUND), 23-0018(MULTIPLE)은 좌표를 만들지 않고 제외했다. 23-0007, 23-0014는 시설 위치 대용 좌표다.
 - 대상(2026): 강남구 센서 116개 중 품질 규칙(오류 코드 −1, 시스템 이상 구간)과 커버리지 기준으로 평가 대상 17개(연속 기록) + 이웃 후보 31개(주기적으로 끊기는 센서 포함)를 골랐다. 좌표 검증 실패 5개, 이상 점프 1개는 제외 → [docs/11](docs/11_2026_recomparison_rules.md), [data/README.md](data/README.md).
@@ -333,5 +333,6 @@ md 문서는 `docs/`에서 관리한다.
 | [42_t1_nonlinear_result.md](docs/42_t1_nonlinear_result.md) | 비선형 모델 결과: V1 나빠짐, V2 구분 불가(모델보다 입력 정보가 중요) |
 | [43_t1_public_rain_2025_rules.md](docs/43_t1_public_rain_2025_rules.md) | 공개 강우량계 예보 2025 재현 검증 사전 고정 규칙(Y1·Y2) |
 | [44_t1_public_rain_2025_result.md](docs/44_t1_public_rain_2025_result.md) | 2025 재현 결과: 큰 상승 5/93 → 35/93(Y2 재현), 평균 오차 구분 불가 |
+| [45_final_summary.md](docs/45_final_summary.md) | 최종발표 준비: 지금까지 한 것과 한계, 후속 과제, 발표 때 같이 말할 것 |
 | [figures/README.md](docs/figures/README.md) | 발표·실습일지에 쓴 그림을 용도별로 모은 목록 |
 | [presentation/midterm_presentation.md](docs/presentation/midterm_presentation.md) | 중간발표 슬라이드 18장 + 백업 6장, 슬라이드별 발표 대본 |
