@@ -1,0 +1,52 @@
+<section id="q2long">
+<p class="eyebrow">수행내용 ② · 60분 뒤 예측</p>
+<h2 class="title">60분 뒤 예측과 이웃 연결 끊어 보기</h2>
+<p class="lede">선형 모델과의 오차 차이 (mm, 왼쪽일수록 GNN이 나음)</p>
+<div style="display:flex; flex-direction:column; gap:28px; margin-top:56px;">
+<div class="rise" style="--i:1; display:flex; align-items:center; gap:32px;">
+<div style="width:460px;"><p style="margin:0; font-size:30px; font-weight:700;">GNN (도로 연결)</p><p style="margin:0; font-size:24px; color:var(--muted);">선형보다 나음</p></div>
+<div style="position:relative; width:840px; height:64px;">
+<div style="position:absolute; left:735px; top:0; width:3px; height:64px; background:#14202B;"></div>
+<div style="position:absolute; left:78px; top:24px; width:594px; height:16px; border-radius:8px; background:#F2994A;"></div>
+<div style="position:absolute; left:391px; top:20px; width:24px; height:24px; border-radius:12px; background:#A3440E;"></div>
+</div>
+<p class="bval" style="width:200px;">−1.58</p>
+</div>
+<div class="rise" style="--i:2; display:flex; align-items:center; gap:32px;">
+<div style="width:460px;"><p style="margin:0; font-size:30px; font-weight:700;">GNN (이웃 연결 끊음)</p><p style="margin:0; font-size:24px; color:var(--muted);">선형보다 나음</p></div>
+<div style="position:relative; width:840px; height:64px;">
+<div style="position:absolute; left:735px; top:0; width:3px; height:64px; background:#14202B;"></div>
+<div style="position:absolute; left:111px; top:24px; width:599px; height:16px; border-radius:8px; background:#F2994A;"></div>
+<div style="position:absolute; left:439px; top:20px; width:24px; height:24px; border-radius:12px; background:#A3440E;"></div>
+</div>
+<p class="bval" style="width:200px;">−1.35</p>
+</div>
+<div class="rise" style="--i:3; display:flex; align-items:center; gap:32px;">
+<div style="width:460px;"><p style="margin:0; font-size:30px; font-weight:700;">연결 있음 − 끊음</p><p style="margin:0; font-size:24px; color:var(--muted);">차이 확인 안 됨</p></div>
+<div style="position:relative; width:840px; height:64px;">
+<div style="position:absolute; left:735px; top:0; width:3px; height:64px; background:#14202B;"></div>
+<div style="position:absolute; left:615px; top:24px; width:139px; height:16px; border-radius:8px; background:#9AA4AD;"></div>
+<div style="position:absolute; left:675px; top:20px; width:24px; height:24px; border-radius:12px; background:#4D5863;"></div>
+</div>
+<p class="bval" style="width:200px;">−0.23</p>
+</div>
+<div style="display:flex; gap:32px;">
+<div style="width:460px;"></div>
+<div style="position:relative; width:840px; height:36px;">
+<p style="position:absolute; left:0; top:0; width:400px; margin:0; font-size:24px; color:var(--muted);">← 선형보다 나음</p>
+<p style="position:absolute; left:725px; top:0; width:40px; margin:0; font-size:24px; color:var(--muted);">0</p>
+</div>
+</div>
+</div>
+<p class="strip rise" style="--i:4;">이웃 정보가 아니라 시간 흐름을 배우는 구조 덕분 · 주로 물이 빠지는 구간에서 나음 · 시드를 바꿔도 같은 결과</p>
+<p class="foot">막대 = 오차 범위(95%), 점 = 평균 차이 · 2026년, 센서 17개, 비 사건 13건</p>
+<aside>[50초]
+2시간을 보고 60분 뒤를 예측했더니, 처음으로 GNN이 선형 모델보다 나았어요. 오차가 1.58밀리미터, 약 5% 작았고, 오차 범위도 0을 넘지 않았어요.
+그런데 정말 이웃 덕분인지 확인해 보고 싶었어요. 그래서 이웃 연결을 전부 끊은 GNN을 만들어 봤어요.
+이것도 1.35밀리미터 나았어요. 연결이 있을 때와 없을 때 차이는 0.23밀리미터로 확인이 안 됐고요.
+그러니까 GNN이 나았던 건 이웃 정보가 아니라, 시간 흐름을 배우는 구조 덕분이었어요.
+나아진 곳도 주로 비가 그친 뒤 물이 빠지는 구간이었고, 학습 시드를 바꿔도 같은 결과가 나왔어요.
+
+강조: 처음으로, 이웃 연결을 전부 끊은, 시간 흐름
+다음 장 전환: 그런데 정작 중요한 건, 크게 오르는 순간을 미리 잡을 수 있느냐예요.</aside>
+</section>

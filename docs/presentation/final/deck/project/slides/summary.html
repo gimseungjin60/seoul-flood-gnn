@@ -1,0 +1,36 @@
+<section id="summary">
+<p class="eyebrow">결과와 한계 · 최종 결과</p>
+<h2 class="title">최종 결과 세 가지</h2>
+<div class="row" style="flex:1; align-items:stretch;">
+<div class="card rise" style="--i:1; flex:1;">
+<p class="idx">01</p>
+<h3>연결 그래프로는 효과를 확인하지 못함</h3>
+<div style="flex:1"></div>
+<p class="num">0.03 mm</p>
+<p class="txt">도로로 연결한 그래프와 무작위로 연결한 그래프의 오차 차이</p>
+</div>
+<div class="card rise" style="--i:2; flex:1;">
+<p class="idx">02</p>
+<h3>GNN이 나았던 건 시간 흐름 덕분</h3>
+<div style="flex:1"></div>
+<p class="num">약 5%</p>
+<p class="txt">60분 뒤 예측 오차 감소. 이웃 연결을 끊어도 같은 효과</p>
+</div>
+<div class="card hot rise" style="--i:3; flex:1;">
+<p class="idx">03</p>
+<h3>공개 강우 예보로 큰 상승을 더 잡음</h3>
+<div style="flex:1"></div>
+<p class="num">1 → 13건</p>
+<p class="txt">30분 전에 잡은 큰 상승(94건 중). 2025년도 5 → 35건</p>
+</div>
+</div>
+<p class="foot">서울시 강남구 하수관로 센서 · 2025·2026년 6~8월</p>
+<aside>[40초]
+지금까지 내용을 세 가지로 정리해 볼게요.
+첫째, 도로나 고도로 센서를 이어 만든 그래프로는 GNN의 효과를 확인하지 못했어요. 도로로 이은 그래프와 무작위로 이은 그래프의 차이가 0.03밀리미터였거든요.
+둘째, GNN이 나았던 건 60분 뒤 예측 한 번이었는데, 이웃 연결을 끊어도 똑같이 나았어요. 그래프가 아니라 시간 흐름을 배우는 구조 덕분이었던 거죠.
+셋째, 30분 앞을 바꾼 건 앞으로 내릴 비였어요. 공개 강우량계로 비를 미리 예측해 넣으니, 30분 전에 잡은 큰 상승이 1건에서 13건으로 늘었어요.
+
+강조: 0.03밀리미터, 시간 흐름, 1건에서 13건
+다음 장 전환: 확인한 것과 아직 모르는 것으로 나눠 보면 이렇습니다.</aside>
+</section>

@@ -1,0 +1,38 @@
+<section id="q1result">
+<p class="eyebrow">수행내용 ① · 센서 없는 곳 추정</p>
+<h2 class="title">센서 하나를 가리고 주변 센서로 맞혀 보기</h2>
+<p class="lede">비 온 구간 평균 오차 (mm, 낮을수록 좋음)</p>
+<div class="row" style="flex:1;">
+<div class="chart" style="flex:1.7;">
+<p class="ghead">2025 · 센서 18개, 비 사건 8건</p>
+<div class="brow"><p class="blab">거리가중(IDW)</p><div class="btrack"><div class="bar b" style="--i:0; width:63%;"></div></div><p class="bval">25.3</p></div>
+<div class="brow"><p class="blab">강우+이웃(선형)</p><div class="btrack"><div class="bar" style="--i:1; width:66%;"></div></div><p class="bval">26.3</p></div>
+<div class="brow"><p class="blab">GNN</p><div class="btrack"><div class="bar o" style="--i:2; width:65%;"></div></div><p class="bval">26.1</p></div>
+<p class="ghead" style="margin-top:24px;">2026 · 센서 17개, 비 사건 13건</p>
+<div class="brow"><p class="blab">거리가중(IDW)</p><div class="btrack"><div class="bar b" style="--i:3; width:87%;"></div></div><p class="bval">34.7</p></div>
+<div class="brow"><p class="blab">강우+이웃(선형)</p><div class="btrack"><div class="bar" style="--i:4; width:85%;"></div></div><p class="bval">34.0</p></div>
+<div class="brow"><p class="blab">GNN</p><div class="btrack"><div class="bar o" style="--i:5; width:91%;"></div></div><p class="bval">36.5</p></div>
+</div>
+<div class="col" style="flex:1;">
+<div class="card rise" style="--i:3;">
+<p class="num">7 / 17</p>
+<p class="txt">이웃 센서를 더하니 오차가 10% 넘게 준 센서 수(2026). 이웃 정보 자체는 도움이 됨</p>
+</div>
+<div class="card rise" style="--i:4;">
+<p class="num">+1.8 mm</p>
+<p class="txt">GNN과 IDW의 차이(2026). 우연일 수 있는 수준이라 차이 확인 안 됨</p>
+</div>
+</div>
+</div>
+<p class="foot">가린 센서의 평소 수위를 안다고 가정 · 평소보다 얼마나 올랐는지를 맞힘</p>
+<aside>[50초]
+첫 번째 질문 결과예요.
+중간발표 때처럼 센서 하나를 가리고, 나머지 센서와 비로 맞혔어요.
+2025년에는 GNN이 26.1밀리미터, IDW가 25.3이었어요. 2026년 자료로 센서와 비 사건을 늘려 다시 해 봤는데, GNN 36.5, IDW 34.7로 결과가 같았어요.
+중간발표 때 IDW와 강우+이웃 선형, 둘 다보다 나아야 GNN을 인정하겠다고 말씀드렸는데, 두 해 모두 그 기준을 넘지 못했어요.
+그래도 이웃 센서 정보 자체는 도움이 됐어요. 17개 중 7개 센서에서 오차가 10% 넘게 줄었거든요.
+그리고 이 결과는 가린 센서의 평소 수위를 안다고 가정한 거라, 정확한 수위가 아니라 평소보다 얼마나 올랐는지를 맞힌 거예요.
+
+강조: 결과가 같았어요, 기준을 넘지 못했어요, 7개
+다음 장 전환: 그럼 센서를 잇는 방식이 문제였을까요?</aside>
+</section>

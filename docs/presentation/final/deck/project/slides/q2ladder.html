@@ -1,0 +1,31 @@
+<section id="q2ladder">
+<p class="eyebrow">수행내용 ② · 30분 뒤 예측</p>
+<h2 class="title">입력을 하나씩 더해 30분 뒤 예측하기</h2>
+<p class="lede">비 온 구간 평균 오차 (mm, 낮을수록 좋음)</p>
+<div class="chart" style="margin-top:48px;">
+<div class="brow"><p class="blab">직전 값 그대로</p><div class="btrack"><div class="bar" style="--i:0; width:91%;"></div></div><p class="bval">25.6</p></div>
+<div class="brow"><p class="blab">+ 자기 과거 수위</p><div class="btrack"><div class="bar" style="--i:1; width:87.5%;"></div></div><p class="bval">24.5</p></div>
+<div class="brow"><p class="blab">+ 지난 비 (선형)</p><div class="btrack"><div class="bar b" style="--i:2; width:81%;"></div></div><p class="bval">22.7</p></div>
+<div class="brow"><p class="blab">+ 도로 이웃 (선형)</p><div class="btrack"><div class="bar b" style="--i:3; width:80.4%;"></div></div><p class="bval">22.5</p></div>
+<div class="brow"><p class="blab">시공간 GNN</p><div class="btrack"><div class="bar o" style="--i:4; width:79.3%;"></div></div><p class="bval">22.2</p></div>
+</div>
+<div class="row" style="margin-top:auto;">
+<div class="card rise" style="--i:5; flex:1;">
+<p class="num">−1.8 mm</p>
+<p class="txt">지난 비를 더했을 때</p>
+</div>
+<div class="card rise" style="--i:6; flex:1;">
+<p class="num">−0.5 mm</p>
+<p class="txt">이웃·GNN을 더했을 때. 비 사건마다 흔들리는 폭보다 작아 차이 확인 안 됨</p>
+</div>
+</div>
+<aside>[40초]
+30분 뒤 예측 결과예요.
+직전 값을 그대로 쓰면 오차가 25.6밀리미터고요. 자기 과거 수위와 지난 비를 더하면 22.7까지 내려가요.
+여기에 이웃 센서나 시공간 GNN을 더하면 22.2, 0.5밀리미터 정도 더 줄어요.
+그런데 이 정도는 비 사건마다 흔들리는 폭보다 작아서, 차이가 있다고 말하기 어려워요.
+수위가 비슷하게 움직이는 센서끼리 이은 그래프도 써 봤는데, 결과는 똑같이 22.2였어요.
+
+강조: 22.7, 0.5밀리미터, 말하기 어려워요
+다음 장 전환: 그럼 더 먼 미래, 60분 뒤는 어땠을까요?</aside>
+</section>

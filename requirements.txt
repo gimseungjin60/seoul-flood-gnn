@@ -14,3 +14,5 @@ streamlit>=1.40  # 대시보드 뼈대 (streamlit run dashboard.py)
 streamlit-folium>=0.22
 geopandas>=1.0  # 침수예상도·침수흔적도 shp 읽기, 좌표 변환 (flood_overlay, t4_flood)
 scipy>=1.11  # 순위상관 (rain_vs_rise, rain_response)
+python-docx>=1.1  # 기말보고서 생성 (docs/presentation/final/report)
+pillow>=10.0  # 발표 슬라이드 미리보기 시트 (docs/presentation/final/preview)
