@@ -99,7 +99,7 @@ seoul-flood-gnn/
 │   ├── 01~13_*.md            # 분석·설계·결과·계획 문서(번호는 코드 주석에서 참조하므로 바꾸지 않는다)
 │   ├── presentation/         # 중간발표 자료(슬라이드 + 대본) md
 │   ├── assets/               # 문서·발표에 쓰는 외부 이미지 (출처를 확인해 사용)
-│   └── logs/                 # 주차별 실습일지 HWP (git 제외)
+│   └── logs/                 # 주차별 실습일지·기말보고서·발표 제출본 (HWP·docx·pptx)
 ├── notebooks/
 ├── .env.example  .gitignore  requirements.txt  main.py
 ```
@@ -198,12 +198,12 @@ python -m src.analysis.spatial_signal           # 공간 신호 진단 (GNN 학�
 python -m src.analysis.spatial_signal_rain_adjusted  # 강우 제거 후 공간 진단 + fig7
 python -m src.analysis.spatial_signal_profile_adjusted  # 일주기 제거 후 재진단(10분·1시간) + 3-NN 일치율 순열검정
 python -m src.analysis.t2_loso                  # T2 LOSO 진단(센서 1개 제외, 타깃 과거값 미사용) + fig8
-python -m src.analysis.t2_loso_bootstrap       # 이벤트 부트스트랩 95% CI + fig9 (t2_loso 의 예측 npz 필요, git 제외)
+python -m src.analysis.t2_loso_bootstrap       # 이벤트 부트스트랩 95% CI + fig9 (t2_loso 의 예측 npz 필요)
 python -m src.analysis.t2_harm_sensors         # 이웃이 해가 된 센서 4개 정리
 python -m src.analysis.t2_loso_sensitivity     # 민감도(사후): 23-0014 제외, 큰 사건 5·8 제외
 python -m src.analysis.t2_case_figure          # 사례 그림 fig10: 23-0014와 23-0021
 python -m src.analysis.rain_events_figure      # 이벤트 분포 그림 fig11 (일강우, train/val/test 구간, 유의 이벤트 10개)
-python -m src.analysis.t2_gnn                  # T2 GNN (18 타깃 x 5폴드 x 3시드, 예측 npz는 git 제외)
+python -m src.analysis.t2_gnn                  # T2 GNN (18 타깃 x 5폴드 x 3시드)
 python -m src.analysis.t2_gnn_eval             # 사전 고정 판정(GNN − IDW, GNN − (4)) → docs/10
 python -m src.analysis.t2_gnn_peaks            # 첨두 지표(사후 서술용)
 python -m src.analysis.t2_gnn_sensitivity      # 사후 민감도 8개 설정(판정에 쓰지 않음)

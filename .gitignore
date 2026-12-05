@@ -1,8 +1,10 @@
-# 원본 CSV는 1GB 이상(GitHub 100MB 제한 초과) → 저장소에 올리지 않음. 각자 data/raw에 직접 다운로드
+# 원본 CSV는 월 1~2GB(전체 17GB, GitHub 100MB 제한 초과) → 저장소에 올리지 않음. 각자 data/raw에 직접 다운로드
 data/raw/*
 !data/raw/.gitkeep
 
+# API 키(서울시 OpenAPI, Kakao). 공개 저장소이므로 절대 올리지 않는다
 .env
+
 .venv/
 venv/
 __pycache__/
@@ -10,31 +12,18 @@ __pycache__/
 .ipynb_checkpoints/
 .vscode/
 
-# 재생성 가능한 대용량 처리 결과(>5MB) — 재현 방법은 README 12절
-data/processed/gangnam_station_timeseries.csv
-data/processed/gangnam_station_observation_mask.csv
-data/processed/gangnam_forecast_samples_h*.csv
-
 # 결과물은 figures만 추적
 outputs/*
 !outputs/figures/
-data/processed/gangnam_t2_loso_predictions.npz
 
-# 실습일지 등 HWP 문서는 저장소에 올리지 않는다
-*.hwp
-
-# 언론사 사진 등 저작권 확인이 끝나지 않은 이미지는 올리지 않는다
+# 언론사 사진 등 저작권 확인이 끝나지 않은 이미지는 공개 저장소에 올리지 않는다
 docs/assets/*.avif
-data/processed/gangnam_t2_gnn_predictions.npz
-data/processed/gangnam_t2_gnn_sens_*.npz
-data/processed/gangnam2026_t2_*_predictions.npz
-# 실습일지 제출본(HWP·docx·문안)은 올리지 않는다. 그림은 docs/figures/ 에 용도별로 모은다
-docs/logs/
-data/processed/gangnam2026_t1_*_predictions.npz
 
 # macOS
 .DS_Store
-data/processed/gangnam_t1_public_rain_2025_predictions.npz
 
 # 최종발표 슬라이드 미리보기 결과 (preview/build.py 가 다시 만든다)
 docs/presentation/final/preview/out/
+
+# 2026-12-06: 실습일지·기말보고서·발표 제출본(HWP·docx·pptx)과 예측 결과(npz), 예측 샘플 CSV도
+# 다른 컴퓨터에서 이어서 작업할 수 있도록 저장소에 올린다 (이전의 제외 규칙 해제)

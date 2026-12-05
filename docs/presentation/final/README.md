@@ -30,7 +30,7 @@ python docs/presentation/final/report/make_report.py
 powershell -ExecutionPolicy Bypass -File docs/presentation/final/report/update_toc.ps1
 ```
 
-- 결과는 `docs/logs/기말보고서/`에 생긴다. 이 폴더는 git에서 제외되므로(실습일지·제출본은 올리지 않는다), **docx를 Word에서 직접 고친 내용은 git으로 옮겨지지 않는다.** 직접 고친 docx는 따로 옮기거나, 고친 문장을 `make_report.py`에 반영해 두면 어디서든 같은 파일을 다시 만들 수 있다.
+- 결과는 `docs/logs/기말보고서/`에 생긴다. 이 docx도 저장소에 올라가 있다(2026-12-06부터 제출본도 git으로 관리). Word에서 직접 고쳤다면 커밋해 두고, 스크립트로 다시 만들면 직접 고친 내용이 덮어써지니 주의한다.
 - 그림 1~4는 `outputs/figures/slide/`(저장소에 있음), 그림 5는 `assets/dashboard_replay.png`를 쓴다.
 - 노란 형광 `[작성 필요: …]` 칸은 아직 채우지 않은 부분이다 (교과목명, 지도교수, 제출일, 역할 확인, 기획서 목표, 1~6주차 날짜, 추가 성과, 팀 운영 반성, 소감 등).
 - Mac에서는 `update_toc.ps1` 대신 Word에서 목차를 오른쪽 클릭 → 필드 업데이트 → 목차 전체 업데이트. 글꼴은 `make_report.py`의 `FONT`를 `AppleGothic`으로 바꿔도 된다.
