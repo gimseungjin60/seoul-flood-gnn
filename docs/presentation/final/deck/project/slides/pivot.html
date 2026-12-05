@@ -1,0 +1,27 @@
+<section id="pivot" class="dark" data-transition="fade">
+<p class="eyebrow">수행내용 ② · 방향 바꾸기</p>
+<h2 class="rise" style="--i:0; margin:0; font-size:96px; font-weight:900; line-height:1.15; letter-spacing:-2px;">추정에서 예측으로</h2>
+<div class="row" style="align-items:center; margin-top:72px;">
+<div class="card rise" style="--i:1; flex:1;">
+<p class="tag off">이전</p>
+<h3>센서가 없는 곳의 지금 수위</h3>
+<p class="txt">주변 센서의 같은 시각 값으로 채우기</p>
+</div>
+<x-shape kind="arrow-right" class="rise" style="--i:2; width:96px; height:48px; flex-shrink:0; background:#F2994A;"></x-shape>
+<div class="card rise" style="--i:3; flex:1; border-color:#F2994A;">
+<p class="tag on">이후</p>
+<h3>센서가 있는 곳의 30·60분 뒤 수위</h3>
+<p class="txt">주변 센서의 지난 1~2시간 흐름과 비로 미리 알기</p>
+</div>
+</div>
+<p class="rise" style="--i:4; margin:auto 0 0; font-size:30px; line-height:1.5; color:#B8C5D1;">모델: 시간 흐름과 센서 연결을 함께 배우는 시공간 GNN<br>비교 기준: 자기 과거 수위 + 지난 비로 계산하는 선형 모델</p>
+<aside>[35초]
+여기서 방향을 넓혔어요.
+센서 없는 곳의 지금 수위 대신, 센서가 있는 곳의 30분, 60분 뒤 수위를 미리 알 수 있는지 보기로 했어요.
+사실 중간발표 전에도 시간 예측을 해 봤는데, 그땐 직전 값을 그대로 쓰는 것과 차이가 없어서 접었었거든요.
+이번엔 주변 센서의 흐름까지 같이 보는 시공간 GNN을 만들어서 다시 해 봤어요.
+비교 기준은 자기 과거 수위와 지난 비로 계산하는 선형 모델이에요.
+
+강조: 30분, 60분 뒤, 다시 해 봤어요
+다음 장 전환: 30분 뒤 결과부터 볼게요.</aside>
+</section>

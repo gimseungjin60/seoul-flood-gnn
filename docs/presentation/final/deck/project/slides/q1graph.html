@@ -1,0 +1,46 @@
+<section id="q1graph">
+<p class="eyebrow">수행내용 ① · 연결 방식 바꾸기</p>
+<h2 class="title">센서를 잇는 방식 세 가지 비교하기</h2>
+<div class="row" style="align-items:stretch;">
+<div class="card rise" style="--i:1; flex:1; gap:4px; padding:28px 36px;">
+<svg width="400" height="170" viewBox="0 0 400 170" aria-label="가까운 센서끼리 연결된 그래프" style="width:400px; height:170px;">
+<g stroke="#4D5863" stroke-width="4"><line x1="60" y1="85" x2="140" y2="40"/><line x1="60" y1="85" x2="150" y2="130"/><line x1="140" y1="40" x2="150" y2="130"/><line x1="140" y1="40" x2="250" y2="85"/><line x1="150" y1="130" x2="250" y2="85"/><line x1="250" y1="85" x2="330" y2="40"/><line x1="250" y1="85" x2="320" y2="135"/><line x1="330" y1="40" x2="320" y2="135"/></g>
+<g fill="#2E6A9E"><circle cx="60" cy="85" r="15"/><circle cx="140" cy="40" r="15"/><circle cx="150" cy="130" r="15"/><circle cx="250" cy="85" r="15"/><circle cx="330" cy="40" r="15"/><circle cx="320" cy="135" r="15"/></g>
+</svg>
+<h3>도로 거리로 잇기</h3>
+<p class="txt">도로로 가장 가까운 센서 5개</p>
+<p class="num" style="margin-top:auto;">기준</p>
+</div>
+<div class="card rise" style="--i:2; flex:1; gap:4px; padding:28px 36px;">
+<svg width="400" height="170" viewBox="0 0 400 170" aria-label="높은 곳에서 낮은 곳으로만 연결된 그래프" style="width:400px; height:170px;">
+<g stroke="#4D5863" stroke-width="4"><line x1="140" y1="40" x2="68" y2="78"/><line x1="140" y1="40" x2="240" y2="80"/><line x1="330" y1="40" x2="260" y2="80"/><line x1="250" y1="85" x2="160" y2="124"/><line x1="250" y1="85" x2="310" y2="127"/></g>
+<g fill="#4D5863"><path d="M60,85 l18,-2 l-8,-12 z"/><path d="M250,85 l-12,-14 l-4,12 z"/><path d="M250,85 l4,-16 l8,10 z"/><path d="M150,130 l18,0 l-8,-12 z"/><path d="M320,135 l-4,-16 l-10,8 z"/></g>
+<g fill="#2E6A9E"><circle cx="60" cy="85" r="15"/><circle cx="140" cy="40" r="15"/><circle cx="150" cy="130" r="15"/><circle cx="250" cy="85" r="15"/><circle cx="330" cy="40" r="15"/><circle cx="320" cy="135" r="15"/></g>
+</svg>
+<h3>땅 높이로 잇기</h3>
+<p class="txt">높은 곳의 센서에서만 정보를 받음</p>
+<p class="num" style="margin-top:auto;">+1.0 mm</p>
+<p class="tag">기준보다 나쁨</p>
+</div>
+<div class="card hot rise" style="--i:3; flex:1; gap:4px; padding:28px 36px;">
+<svg width="400" height="170" viewBox="0 0 400 170" aria-label="무작위로 연결된 그래프" style="width:400px; height:170px;">
+<g stroke="#14202B" stroke-width="4"><line x1="60" y1="85" x2="330" y2="40"/><line x1="60" y1="85" x2="320" y2="135"/><line x1="140" y1="40" x2="320" y2="135"/><line x1="150" y1="130" x2="330" y2="40"/><line x1="140" y1="40" x2="150" y2="130"/><line x1="250" y1="85" x2="60" y2="85"/></g>
+<g fill="#14202B"><circle cx="60" cy="85" r="15"/><circle cx="140" cy="40" r="15"/><circle cx="150" cy="130" r="15"/><circle cx="250" cy="85" r="15"/><circle cx="330" cy="40" r="15"/><circle cx="320" cy="135" r="15"/></g>
+</svg>
+<h3>무작위로 잇기</h3>
+<p class="txt">아무 센서 5개</p>
+<p class="num" style="margin-top:auto;">−0.03 mm</p>
+<p class="tag" style="background:#14202B; color:#F4F1EA;">기준과 차이 없음</p>
+</div>
+</div>
+<p class="strip rise" style="--i:4;">지금 GNN은 어느 센서와 이어졌는지를 활용하지 못함. 실제 관로 연결 자료가 필요</p>
+<aside>[50초]
+중간발표 때 가까운 센서가 꼭 닮지는 않는다고 말씀드렸죠. 그래서 실제 관이 어떻게 이어졌는지 서울시에 배수분구 자료를 문의했는데, 받을 수 없다는 답을 들었어요.
+대신 땅 높이를 써서, 높은 곳에서 낮은 곳으로만 정보가 흐르게 이어 봤어요. 그리고 비교용으로 아무 센서나 무작위로 이은 그래프도 만들었어요.
+결과는, 땅 높이로 이은 쪽이 오히려 1밀리미터 나빴고요.
+도로로 이은 것과 무작위로 이은 것은 0.03밀리미터 차이, 사실상 같았어요.
+지금 GNN은 어느 센서와 이어졌는지를 활용하지 못하고 있는 거예요. 제대로 보려면 실제 관로 연결 자료가 있어야 해요.
+
+강조: 받을 수 없다, 0.03밀리미터, 실제 관로 연결 자료
+다음 장 전환: 그래서 질문을 조금 바꿔 봤어요.</aside>
+</section>
