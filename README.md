@@ -23,7 +23,7 @@ GNN으로 센서가 없는 지점의 수위를 예측한 뒤 위험도를 지도
 | 4 | 9주차 | 공간 신호 진단, 강수량 정렬·강우 효과, T2 센서 하나 가리고 맞히기(LOSO) 진단·부트스트랩·민감도, **T2 GNN 구현·판정(구분 불가)**, 중간발표 자료 | 완료 |
 | 5 | 9주차 | 2026-06~08 수위 확보(2026-11-01), 품질 규칙·센서 선정, 판정 규칙 사전 고정([docs/11](docs/11_2026_recomparison_rules.md)), 좌표·도로거리, 강우, 기준 모델·GNN 재비교 → **구분 불가**([docs/13](docs/13_2026_recomparison_result.md)) | 완료 |
 | 6 | 11주차 (11/9~11/15) | 배수분구 소속 문의(받을 수 없음), 그래프 보완 실험 G1 고도 방향·G2 랜덤 대조군(규칙 사전 고정 [docs/14](docs/14_graph_alternatives_rules.md)) → **도로거리 구조 기여 없음, 고도 방향은 더 나쁨**([docs/15](docs/15_graph_alternatives_result.md)), 평소 대비 상승 단계 확정([docs/16](docs/16_rise_levels.md)), 대시보드 뼈대, 시공간 GNN 단기 예측 판정(30분 뒤 구분 불가 [docs/19](docs/19_t1_st_gnn_result.md), 60분 뒤 GNN이 넘음 [docs/28](docs/28_t1_long_result.md)), 센서 간 시차·고도([docs/21](docs/21_lead_lag_result.md), [docs/23](docs/23_lead_elev_result.md)), 큰 상승 30분 전 감지([docs/25](docs/25_t1_warning_result.md)), 연결 학습 GNN([docs/29](docs/29_t1_adapt_result.md)), 이웃 없는 GNN·시드 재현([docs/31](docs/31_t1_nbr_result.md)), 미래 강우 상한([docs/33](docs/33_t1_oracle_result.md)), 강우 강도별·센서별 과거 강우 반응([docs/34](docs/34_rain_vs_rise.md), [docs/35](docs/35_rain_response.md)), 경보형 평가·침수예상도 겹치기([docs/36](docs/36_alert_and_flood.md)), 실제 침수 피해(침수흔적도 2025, [docs/37](docs/37_real_flood_t4.md)), 사건 초반 최대 상승 예측 T5(사전 규칙 미통과, [docs/38](docs/38_peak_prediction.md)), 대시보드 실시간/재생 두 모드 | 진행 중 |
-| 다음 | | 최종발표 준비: 한 것과 한계 정리는 [docs/45](docs/45_final_summary.md), 이어서 할 일은 [docs/18](docs/18_week11_status.md) | 진행 중 |
+| 다음 | | 최종발표 준비: 한 것과 한계 정리는 [docs/47](docs/47_final_summary.md), 이어서 할 일은 [docs/18](docs/18_week11_status.md) | 진행 중 |
 
 - 대상(2025): 서울시 강남구 센서 18개(하수관로 수위) × 2025-06-01~08-31 (1분 간격, 132,480스텝). 20개 대상 지점 중 23-0011(NOT_FOUND), 23-0018(MULTIPLE)은 좌표를 만들지 않고 제외했다. 23-0007, 23-0014는 시설 위치 대용 좌표다.
 - 대상(2026): 강남구 센서 116개 중 품질 규칙(오류 코드 −1, 시스템 이상 구간)과 커버리지 기준으로 평가 대상 17개(연속 기록) + 이웃 후보 31개(주기적으로 끊기는 센서 포함)를 골랐다. 좌표 검증 실패 5개, 이상 점프 1개는 제외 → [docs/11](docs/11_2026_recomparison_rules.md), [data/README.md](data/README.md).
@@ -47,6 +47,7 @@ GNN으로 센서가 없는 지점의 수위를 예측한 뒤 위험도를 지도
 - 큰 상승 미리 잡기: 30분 전에 200 mm 이상 상승이 처음 오는 순간을 잡은 모델이 사실상 없다(94건 중 0~1건). 10분 전이면 선형이 약 3분의 1을 잡는다(참고). **예상선을 경보로 쓰면 안 된다** → [docs/25](docs/25_t1_warning_result.md).
 - 공개 강우량계 실시간 예보(2026-11-30): 서울시 강우량계 48곳의 최근 30분 비로 앞으로 30분 비를 예측해 넣으면 30분 전 큰 상승 감지가 1/94 → 13/94건(헛경보 그대로, 사전 판정 U2 통과). 실제 미래 강우 상한(25/94) 이득의 절반을 공개 데이터만으로 되찾았다. 평균 오차는 구분 불가 → [docs/40](docs/40_t1_public_rain_result.md). **2025년에서도 재현**: 5/93 → 35/93건(상한 49/93, 사전 판정 Y2 통과) → [docs/44](docs/44_t1_public_rain_2025_result.md).
 - 비선형 모델(그래디언트 부스팅, 2026-11-30): 같은 입력으로 선형을 부스팅으로 바꾸면 30분 뒤 오차가 오히려 커졌다(+2.47 mm, 사전 판정 V1 나빠짐, 큰 상승 감지 V2 구분 불가). 지금 자료 규모에서는 모델보다 입력 정보(앞으로 내릴 비)가 성능을 바꾼다 → [docs/42](docs/42_t1_nonlinear_result.md).
+- 강우 예보에 2025 강우 추가 학습(2026-11-30): 30분 뒤 평균 오차 22.04 → 21.21 mm(사전 판정 P2 통과, 기존 모델 대비 −1.50 mm)지만 큰 상승 감지는 13/94 그대로(P1 구분 불가). 큰 비를 낮게 잡는 한계는 남았다 → [docs/46](docs/46_t1_rain_pool_result.md).
 - **아직 없는 것:** 침수·위험 라벨(수위만 있음), 관로 제원·실제 관로 연결.
 - 그래프는 도로망 근접 기반 연구용 근사이며 실제 하수관로 연결·흐름 방향이 아니다.
 - 상세 평가와 로드맵은 [docs/](docs/) 참고 (아래 13절).
@@ -265,6 +266,8 @@ python -m src.analysis.t1_public_rain_2025          # 같은 방법, 2025 자료
 python -m src.analysis.t1_public_rain_2025_eval     # 판정 Y1·Y2
 python -m src.analysis.t1_nonlinear                 # 비선형 모델(그래디언트 부스팅) + 공개 예보 (약 10분, docs/41·42)
 python -m src.analysis.t1_nonlinear_eval            # 판정 V1·V2
+python -m src.analysis.t1_rain_pool                 # 강우 예보 학습에 2025 강우 추가 (docs/45·46)
+python -m src.analysis.t1_rain_pool_eval            # 판정 P1·P2
 python -m src.analysis.t1_error_breakdown [--long]   # 변화 크기별 오차 (사후 참고)
 
 # 강우 반응·경보형·침수 자료·사건 초반 예측 (docs/34~38)
@@ -333,6 +336,8 @@ md 문서는 `docs/`에서 관리한다.
 | [42_t1_nonlinear_result.md](docs/42_t1_nonlinear_result.md) | 비선형 모델 결과: V1 나빠짐, V2 구분 불가(모델보다 입력 정보가 중요) |
 | [43_t1_public_rain_2025_rules.md](docs/43_t1_public_rain_2025_rules.md) | 공개 강우량계 예보 2025 재현 검증 사전 고정 규칙(Y1·Y2) |
 | [44_t1_public_rain_2025_result.md](docs/44_t1_public_rain_2025_result.md) | 2025 재현 결과: 큰 상승 5/93 → 35/93(Y2 재현), 평균 오차 구분 불가 |
-| [45_final_summary.md](docs/45_final_summary.md) | 최종발표 준비: 지금까지 한 것과 한계, 후속 과제, 발표 때 같이 말할 것 |
+| [45_t1_rain_pool_rules.md](docs/45_t1_rain_pool_rules.md) | 강우 예보에 2025 강우 추가 사전 고정 규칙(P1·P2) |
+| [46_t1_rain_pool_result.md](docs/46_t1_rain_pool_result.md) | 결과: 평균 오차 −0.84 mm(P2 통과), 큰 상승 감지 구분 불가(P1) |
+| [47_final_summary.md](docs/47_final_summary.md) | 최종발표 준비: 지금까지 한 것과 한계, 후속 과제, 발표 때 같이 말할 것 |
 | [figures/README.md](docs/figures/README.md) | 발표·실습일지에 쓴 그림을 용도별로 모은 목록 |
 | [presentation/midterm_presentation.md](docs/presentation/midterm_presentation.md) | 중간발표 슬라이드 18장 + 백업 6장, 슬라이드별 발표 대본 |
